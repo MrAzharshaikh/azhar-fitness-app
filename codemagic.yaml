@@ -3,7 +3,7 @@ workflows:
     name: Android APK
     max_build_duration: 60
     environment:
-      flutter: stable
+      flutter: 3.35.0
       java: 17
     scripts:
       - name: Unzip app source
@@ -15,15 +15,11 @@ workflows:
           export JAVA_HOME=$(/usr/libexec/java_home -v 17)
           export PATH="$JAVA_HOME/bin:$PATH"
           flutter config --jdk-dir="$JAVA_HOME"
-          java -version
+          flutter --version
           APP_DIR=$(dirname "$(find . -maxdepth 3 -name pubspec.yaml | head -n 1)")
           echo "Flutter project directory: $APP_DIR"
           cd "$APP_DIR"
-          sed -i '' 's/kotlinOptions/compilerOptions/' android/build.gradle.kts
-          sed -i '' 's/jvmTarget = "11"/jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)/' android/build.gradle.kts
-          sed -i '' 's/gradle-8.12-all/gradle-8.14.3-all/; s/gradle-8.12-bin/gradle-8.14.3-bin/' android/gradle/wrapper/gradle-wrapper.properties
-          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
           flutter pub get
-          flutter build apk --release --android-skip-build-dependency-validation
+          flutter build apk --release
     artifacts:
       - "**/build/app/outputs/flutter-apk/*.apk"
