@@ -1,0 +1,22 @@
+workflows:
+  android-apk:
+    name: Android APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Unzip app source
+        script: |
+          unzip -o azhar-fitness-app-codemagic.zip
+          ls -la
+      - name: Build Android APK
+        script: |
+          APP_DIR=$(dirname "$(find . -maxdepth 3 -name pubspec.yaml | head -n 1)")
+          echo "Flutter project directory: $APP_DIR"
+          cd "$APP_DIR"
+          flutter pub get
+          flutter build apk --release
+    artifacts:
+      - "**/build/app/outputs/flutter-apk/*.apk"
