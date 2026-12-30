@@ -19,6 +19,9 @@ workflows:
           APP_DIR=$(dirname "$(find . -maxdepth 3 -name pubspec.yaml | head -n 1)")
           echo "Flutter project directory: $APP_DIR"
           cd "$APP_DIR"
+          sed -i '' 's/kotlinOptions/compilerOptions/' android/build.gradle.kts
+          sed -i '' 's/jvmTarget = "11"/jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)/' android/build.gradle.kts
+          grep -n -A2 compilerOptions android/build.gradle.kts || true
           flutter pub get
           flutter build apk --release
     artifacts:
