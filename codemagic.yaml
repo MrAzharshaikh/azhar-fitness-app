@@ -21,8 +21,9 @@ workflows:
           cd "$APP_DIR"
           sed -i '' 's/kotlinOptions/compilerOptions/' android/build.gradle.kts
           sed -i '' 's/jvmTarget = "11"/jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)/' android/build.gradle.kts
-          grep -n -A2 compilerOptions android/build.gradle.kts || true
+          sed -i '' 's/gradle-8.12-all/gradle-8.14.3-all/; s/gradle-8.12-bin/gradle-8.14.3-bin/' android/gradle/wrapper/gradle-wrapper.properties
+          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --android-skip-build-dependency-validation
     artifacts:
       - "**/build/app/outputs/flutter-apk/*.apk"
